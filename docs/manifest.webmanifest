@@ -1,0 +1,11 @@
+{
+  "name": "まなびログ",
+  "short_name": "まなびログ",
+  "description": "毎日の勉強時間を記録して、成長を見える化する学習アプリ。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5ef",
+  "theme_color": "#24543d",
+  "lang": "ja"
+}
