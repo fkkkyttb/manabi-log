@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1786774830098,
+      "tag": "0000_short_korvac",
+      "breakpoints": true
+    }
+  ]
+}
