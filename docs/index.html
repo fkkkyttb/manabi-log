@@ -1,142 +1,260 @@
 <!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#24543d" />
-    <meta name="description" content="毎日の勉強時間を記録して、週ごとの成長を見える化する学習アプリ。" />
-    <meta property="og:title" content="まなびログ｜勉強時間を、心地よく記録" />
-    <meta property="og:description" content="毎日の勉強時間を記録して、週ごとの成長を見える化する学習アプリ。" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://fkkkyttb.github.io/manabi-log/og.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <title>まなびログ｜勉強時間を、心地よく記録</title>
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="stylesheet" href="./styles.css" />
-    <script src="./app.js" defer></script>
-  </head>
-  <body>
-    <main class="app-shell">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow" id="current-date"></p>
-          <h1 id="page-title">今日も、少しずつ。</h1>
-        </div>
-        <div class="avatar" aria-label="まなびログ">M</div>
-      </header>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="集中と学びを、美しい星図として記録するローカルファースト学習アプリ。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta property="og:title" content="Manabi Log — 学びが星になる">
+  <meta property="og:description" content="集中と学びを、美しい星図として記録するローカルファースト学習アプリ。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://fkkkyttb.github.io/manabi-log/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Manabi Log — 学びが星になる</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__orb ambient__orb--one"></div>
+    <div class="ambient__orb ambient__orb--two"></div>
+    <div class="ambient__grid"></div>
+  </div>
 
-      <p class="error-banner hidden" id="error-banner" role="alert"></p>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="メインナビゲーション">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img"><path d="M24 4 29.2 18.8 44 24l-14.8 5.2L24 44l-5.2-14.8L4 24l14.8-5.2L24 4Z"/><circle cx="24" cy="24" r="4.5"/></svg>
+        </span>
+        <span><strong>manabi</strong><small>LOG</small></span>
+      </div>
 
-      <section id="today-view">
-        <section class="today-card" aria-labelledby="today-title">
-          <div class="today-copy">
-            <span class="status-pill" id="streak-label">今日からスタート</span>
-            <p id="today-title">今日の学習</p>
-            <strong id="today-total">0分</strong>
-            <small id="goal-copy">目標まで、あと2時間</small>
-          </div>
-          <div class="progress-ring" id="progress-ring" aria-label="今日の目標の0パーセント">
-            <div><strong id="progress-value">0</strong><span>%</span></div>
-          </div>
-        </section>
-
-        <button class="record-button" id="open-record" type="button">
-          <span aria-hidden="true">＋</span>
-          学習を記録する
+      <nav class="nav-list">
+        <button class="nav-item is-active" data-view="dashboard" type="button">
+          <span class="nav-icon">✦</span><span>ホーム</span>
         </button>
-
-        <section class="chart-card" aria-labelledby="chart-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">直近7日間</p>
-              <h2 id="chart-title">0分</h2>
-            </div>
-            <span class="week-change" id="week-change">今週の記録</span>
-          </div>
-          <div class="chart" id="week-chart" aria-label="直近7日間の勉強時間の棒グラフ"></div>
-        </section>
-
-        <section class="empty-card" id="empty-message">
-          <span aria-hidden="true">01</span>
-          <div><strong>最初の記録をつけましょう</strong><p>5分でも大丈夫。続けるほどグラフが育ちます。</p></div>
-        </section>
-      </section>
-
-      <section class="history-section hidden" id="history-view" aria-labelledby="history-title">
-        <div class="section-heading history-heading">
-          <div><p class="eyebrow">すべての記録</p><h2 id="history-title">学習履歴</h2></div>
-          <button class="compact-add" id="open-record-history" type="button">＋ 記録</button>
-        </div>
-        <div class="history-empty" id="history-empty"><strong>まだ記録がありません</strong><p>学習を記録すると、ここに一覧で表示されます。</p></div>
-        <div class="session-list" id="session-list"></div>
-      </section>
-
-      <section class="settings-card hidden" id="settings-view" aria-labelledby="settings-title">
-        <p class="eyebrow">毎日の目安</p>
-        <h2 id="settings-title">1日の目標時間</h2>
-        <div class="target-input">
-          <input id="target-minutes" type="number" min="15" max="1440" step="15" value="120" aria-label="1日の目標時間（分）" />
-          <span>分</span>
-        </div>
-        <div class="target-options" id="target-options" aria-label="目標時間の候補">
-          <button type="button" data-minutes="30">30分</button>
-          <button type="button" data-minutes="60">1時間</button>
-          <button type="button" data-minutes="90">1時間30分</button>
-          <button type="button" data-minutes="120">2時間</button>
-        </div>
-        <div class="storage-note">
-          <strong>記録の保存について</strong>
-          <p>学習記録は、このブラウザの端末内に保存します。同じブラウザなら、次に開いたときも続きから使えます。</p>
-        </div>
-      </section>
-
-      <nav class="bottom-nav" aria-label="メインメニュー">
-        <button class="is-active" type="button" data-tab="today">今日</button>
-        <button type="button" data-tab="history">履歴</button>
-        <button type="button" data-tab="settings">設定</button>
+        <button class="nav-item" data-view="log" type="button">
+          <span class="nav-icon">◫</span><span>学習ログ</span>
+        </button>
+        <button class="nav-item" data-view="insights" type="button">
+          <span class="nav-icon">⌁</span><span>インサイト</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <span class="nav-icon">⚙</span><span>設定</span>
+        </button>
       </nav>
 
-      <div class="modal-backdrop hidden" id="record-modal" role="presentation">
-        <section class="record-sheet" role="dialog" aria-modal="true" aria-labelledby="record-title">
-          <div class="sheet-handle" aria-hidden="true"></div>
-          <div class="sheet-heading">
-            <div><p class="eyebrow">新しい記録</p><h2 id="record-title">学習時間を追加</h2></div>
-            <button class="close-button" id="close-record" type="button" aria-label="閉じる">×</button>
-          </div>
-          <form id="record-form">
-            <label class="field-label" for="study-date">日付</label>
-            <input class="field-input" id="study-date" type="date" required />
-
-            <fieldset>
-              <legend class="field-label">内容</legend>
-              <div class="choice-grid" id="subject-options">
-                <button class="is-selected" type="button" data-subject="資格勉強">資格勉強</button>
-                <button type="button" data-subject="語学">語学</button>
-                <button type="button" data-subject="読書">読書</button>
-                <button type="button" data-subject="その他">その他</button>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend class="field-label">勉強時間</legend>
-              <div class="minutes-grid" id="minutes-options">
-                <button type="button" data-minutes="25">25分</button>
-                <button class="is-selected" type="button" data-minutes="45">45分</button>
-                <button type="button" data-minutes="60">1時間</button>
-                <button type="button" data-minutes="90">1時間30分</button>
-              </div>
-              <div class="custom-minutes">
-                <input id="study-minutes" type="number" min="1" max="1440" value="45" aria-label="勉強時間（分）" required />
-                <span>分</span>
-              </div>
-            </fieldset>
-
-            <label class="field-label" for="study-note">ひとこと <span>任意</span></label>
-            <input class="field-input" id="study-note" type="text" maxlength="120" placeholder="例：問題集の3章まで" />
-            <button class="save-button" type="submit">この内容で保存</button>
-          </form>
-        </section>
+      <div class="sidebar__foot">
+        <div class="level-card">
+          <div class="level-card__top"><span>探究者レベル</span><b id="levelValue">12</b></div>
+          <div class="progress-track"><i id="levelProgress"></i></div>
+          <small id="levelCaption">次のレベルまで 72分</small>
+        </div>
+        <p class="local-note"><span></span> データはこの端末だけに保存</p>
       </div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel">SATURDAY · 15 AUGUST</p>
+          <h1 id="viewTitle">おかえりなさい。</h1>
+        </div>
+        <div class="topbar__actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="テーマを切り替える">☼</button>
+          <button class="primary-button" data-open-log type="button"><span>＋</span> 学びを記録</button>
+        </div>
+      </header>
+
+      <div class="demo-banner" id="demoBanner" role="status">
+        <span><b>デモの星図です。</b> 最初の記録を追加すると、あなたの空に切り替わります。</span>
+        <button id="dismissDemo" type="button">まっさらから始める</button>
+      </div>
+
+      <section class="view is-active" data-view-panel="dashboard" aria-labelledby="dashboardHeading">
+        <h2 class="sr-only" id="dashboardHeading">ホーム</h2>
+
+        <section class="hero-card">
+          <div class="hero-card__copy">
+            <p class="kicker"><i></i> THIS WEEK'S JOURNEY</p>
+            <h2>静かに、<br><em>遠くまで。</em></h2>
+            <p>今日の小さな集中が、未来の輪郭をつくる。<br>まずは25分、ひとつの問いと向き合おう。</p>
+            <button class="text-button" id="jumpToFocus" type="button">集中をはじめる <span>↗</span></button>
+          </div>
+          <div class="hero-card__orbit" aria-hidden="true">
+            <div class="orbit orbit--outer"><i></i><i></i></div>
+            <div class="orbit orbit--inner"><i></i></div>
+            <div class="hero-star">✦</div>
+            <span class="orbit-label orbit-label--top">FOCUS</span>
+            <span class="orbit-label orbit-label--bottom">GROW</span>
+          </div>
+          <div class="weekly-goal">
+            <div><span id="weeklyMinutes">0</span><small> / <span id="weeklyGoalValue">600</span> min</small></div>
+            <p>週間ゴール</p>
+            <div class="progress-track"><i id="weeklyProgress"></i></div>
+          </div>
+        </section>
+
+        <section class="stats-row" aria-label="今週のサマリー">
+          <article class="stat-card">
+            <span class="stat-card__icon stat-card__icon--orange">↗</span>
+            <div><small>今週の学習</small><strong id="weekHours">0<em>h</em></strong></div>
+            <span class="trend" id="weekTrend">—</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__icon stat-card__icon--blue">◆</span>
+            <div><small>連続日数</small><strong id="streakDays">0<em>日</em></strong></div>
+            <span class="trend">KEEP IT</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__icon stat-card__icon--mint">◎</span>
+            <div><small>今月のセッション</small><strong id="monthSessions">0<em>回</em></strong></div>
+            <span class="trend">DEEP WORK</span>
+          </article>
+        </section>
+
+        <section class="bento-grid">
+          <article class="panel focus-panel" id="focusPanel">
+            <div class="panel-heading">
+              <div><p class="kicker"><i></i> FOCUS ROOM</p><h3>いま、ここに集中。</h3></div>
+              <button class="more-button" id="focusReset" type="button" aria-label="タイマーをリセット">↺</button>
+            </div>
+            <div class="focus-layout">
+              <div class="timer-ring" id="timerRing">
+                <div class="timer-ring__inner">
+                  <span id="timerDisplay">25:00</span>
+                  <small id="timerStatus">READY</small>
+                </div>
+              </div>
+              <div class="focus-controls">
+                <label for="focusSubject">テーマ</label>
+                <select id="focusSubject"></select>
+                <div class="timer-presets" aria-label="タイマー時間">
+                  <button class="is-active" data-minutes="25" type="button">25</button>
+                  <button data-minutes="50" type="button">50</button>
+                  <button data-minutes="90" type="button">90</button>
+                </div>
+                <button class="focus-button" id="timerToggle" type="button"><span>▶</span> START FOCUS</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel constellation-panel">
+            <div class="panel-heading panel-heading--overlay">
+              <div><p class="kicker"><i></i> YOUR UNIVERSE</p><h3>学びの星図</h3></div>
+              <span class="live-pill"><i></i> LIVE</span>
+            </div>
+            <canvas id="constellation" aria-label="科目ごとの学習量を表す星図"></canvas>
+            <div class="constellation-legend" id="constellationLegend"></div>
+          </article>
+
+          <article class="panel heatmap-panel">
+            <div class="panel-heading">
+              <div><p class="kicker"><i></i> 12 WEEK RHYTHM</p><h3>積み重ねのリズム</h3></div>
+              <div class="heatmap-total"><strong id="heatmapHours">0h</strong><small>合計</small></div>
+            </div>
+            <div class="heatmap-months" id="heatmapMonths" aria-hidden="true"></div>
+            <div class="heatmap-wrap">
+              <div class="heatmap-days" aria-hidden="true"><span>月</span><span>水</span><span>金</span></div>
+              <div class="heatmap" id="heatmap" aria-label="過去12週間の学習ヒートマップ"></div>
+            </div>
+            <div class="heatmap-scale"><span>穏やか</span><i></i><i></i><i></i><i></i><span>濃密</span></div>
+          </article>
+
+          <article class="panel recent-panel">
+            <div class="panel-heading">
+              <div><p class="kicker"><i></i> RECENT NOTES</p><h3>最近の学び</h3></div>
+              <button class="text-link" data-go-log type="button">すべて見る →</button>
+            </div>
+            <div class="session-list" id="recentSessions"></div>
+          </article>
+        </section>
+      </section>
+
+      <section class="view" data-view-panel="log" aria-labelledby="logHeading" hidden>
+        <div class="section-intro">
+          <div><p class="kicker"><i></i> LEARNING ARCHIVE</p><h2 id="logHeading">学んだことは、消えない。</h2><p>時間だけでなく、その日に見つけた言葉も残しておこう。</p></div>
+          <button class="primary-button" data-open-log type="button"><span>＋</span> 新しい記録</button>
+        </div>
+        <div class="log-toolbar">
+          <label class="search-field"><span>⌕</span><input id="logSearch" type="search" placeholder="メモや科目を検索"></label>
+          <select id="logFilter" aria-label="科目で絞り込む"><option value="all">すべての科目</option></select>
+        </div>
+        <div class="archive-grid" id="archiveGrid"></div>
+      </section>
+
+      <section class="view" data-view-panel="insights" aria-labelledby="insightsHeading" hidden>
+        <div class="section-intro">
+          <div><p class="kicker"><i></i> QUIET ANALYTICS</p><h2 id="insightsHeading">数字に、物語を。</h2><p>競争ではなく、自分のリズムを知るためのインサイト。</p></div>
+        </div>
+        <div class="insights-grid">
+          <article class="panel weekly-chart-panel">
+            <div class="panel-heading"><div><p class="kicker"><i></i> LAST 7 DAYS</p><h3>一週間の波</h3></div><strong id="chartTotal">0h</strong></div>
+            <div class="weekly-chart" id="weeklyChart"></div>
+          </article>
+          <article class="panel subjects-panel">
+            <div class="panel-heading"><div><p class="kicker"><i></i> SUBJECT BALANCE</p><h3>関心の重心</h3></div></div>
+            <div class="subject-bars" id="subjectBars"></div>
+          </article>
+          <article class="panel insight-quote">
+            <span>“</span><blockquote id="insightMessage">まだ見えていないリズムも、記録を重ねれば輪郭になる。</blockquote>
+            <p>MANABI LOG · WEEKLY REFLECTION</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view-panel="settings" aria-labelledby="settingsHeading" hidden>
+        <div class="section-intro">
+          <div><p class="kicker"><i></i> YOUR SPACE</p><h2 id="settingsHeading">自分の学びは、自分のもの。</h2><p>アカウント不要。すべての記録はブラウザ内に保存されます。</p></div>
+        </div>
+        <div class="settings-grid">
+          <article class="panel settings-card">
+            <span class="settings-card__icon">⇩</span><div><h3>バックアップを書き出す</h3><p>すべての学習記録をJSON形式で保存します。</p></div><button id="exportData" type="button">書き出す</button>
+          </article>
+          <article class="panel settings-card">
+            <span class="settings-card__icon">⇧</span><div><h3>バックアップを読み込む</h3><p>以前に書き出した記録をこの端末に復元します。</p></div><button id="importData" type="button">読み込む</button><input id="importFile" type="file" accept="application/json" hidden>
+          </article>
+          <article class="panel settings-card settings-card--danger">
+            <span class="settings-card__icon">×</span><div><h3>すべての記録を消去</h3><p>この操作は取り消せません。バックアップをおすすめします。</p></div><button id="clearData" type="button">消去する</button>
+          </article>
+        </div>
+        <div class="privacy-card"><div class="privacy-card__mark">◉</div><div><b>LOCAL FIRST · PRIVATE BY DEFAULT</b><p>外部サーバーへの送信、広告トラッキング、アカウント登録はありません。</p></div></div>
+      </section>
     </main>
-  </body>
+  </div>
+
+  <nav class="mobile-nav" aria-label="モバイルナビゲーション">
+    <button class="is-active" data-view="dashboard" type="button"><span>✦</span>ホーム</button>
+    <button data-view="log" type="button"><span>◫</span>ログ</button>
+    <button class="mobile-add" data-open-log type="button" aria-label="学びを記録">＋</button>
+    <button data-view="insights" type="button"><span>⌁</span>分析</button>
+    <button data-view="settings" type="button"><span>⚙</span>設定</button>
+  </nav>
+
+  <dialog class="log-dialog" id="logDialog">
+    <form method="dialog" id="logForm">
+      <div class="dialog-heading"><div><p class="kicker"><i></i> CAPTURE THE MOMENT</p><h2>今日の学びを残す</h2></div><button class="dialog-close" value="cancel" type="button" aria-label="閉じる">×</button></div>
+      <div class="form-grid">
+        <label class="field field--wide"><span>科目 / テーマ</span><select id="entrySubject" required></select></label>
+        <label class="field"><span>学習時間（分）</span><input id="entryMinutes" type="number" min="1" max="720" value="25" required></label>
+        <label class="field"><span>日付</span><input id="entryDate" type="date" required></label>
+        <label class="field field--wide"><span>発見・メモ</span><textarea id="entryNote" rows="4" maxlength="240" placeholder="例：理解できなかった点を、図にしたらつながった。"></textarea><small><b id="noteCount">0</b> / 240</small></label>
+        <fieldset class="mood-field field--wide"><legend>今日の手応え</legend><div>
+          <label><input type="radio" name="mood" value="seed"><span>🌱<small>芽生え</small></span></label>
+          <label><input type="radio" name="mood" value="flow" checked><span>〰<small>没頭</small></span></label>
+          <label><input type="radio" name="mood" value="spark"><span>✦<small>ひらめき</small></span></label>
+        </div></fieldset>
+      </div>
+      <div class="dialog-actions"><button class="secondary-button dialog-cancel" type="button">キャンセル</button><button class="primary-button" type="submit"><span>✦</span> 星図に刻む</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✦</span><p id="toastMessage">記録しました</p></div>
+  <script src="app.js"></script>
+</body>
 </html>
+
